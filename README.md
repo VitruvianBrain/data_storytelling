@@ -2,7 +2,49 @@
 
 An [Agent Skills](https://agentskills.io/specification) workflow for choosing charts, improving data presentations, and turning analysis into a clear takeaway or decision. Use it as an installed skill or as plain instructions in an AI chat.
 
-The [skill](skills/data-storytelling/SKILL.md) follows six steps: understand the context, choose a visual, remove clutter, focus attention, design for use, and tell the story. Its [references](skills/data-storytelling/references/) explain the techniques and include practice checks for common chart and presentation tasks.
+## About
+
+**Data Storytelling** is a portable agent skill that turns raw analysis into a clear claim, a useful chart, and a decision-ready story. It operationalises the six lessons in Cole Nussbaumer Knaflic’s *Storytelling with Data: A Data Visualization Guide for Business Professionals* (Wiley) as a procedure an AI agent can follow — with modes for explore, explain/redesign, and plan-without-evidence.
+
+### Problem it solves
+Unconstrained chat often picks a decorative chart, hides weak evidence, invents a takeaway the data does not support, or delivers a slide wall with no Big Idea. Briefings then look polished while the audience still cannot say what to do next. This skill forces **context first**, **visuals that answer the question**, **clutter removal**, **intentional focus**, **design for use**, and a **story that ends in action** — then checks the evidence and what a reader actually sees.
+
+### What this repository is
+- Canonical skill: [`skills/data-storytelling/SKILL.md`](skills/data-storytelling/SKILL.md) plus twelve [`references/`](skills/data-storytelling/references/) (techniques, model visuals, case studies, practice checks, reading list).
+- Portable editions generated from those files: [`portable/QUICK-PROMPT.md`](portable/QUICK-PROMPT.md), [`portable/FULL-GUIDE.md`](portable/FULL-GUIDE.md), and [`portable/data-storytelling.zip`](portable/data-storytelling.zip) for apps that accept skill uploads.
+- Rebuild tool: `python3 tools/build_portable.py` (use `--check` to verify the ZIP and standalones match the canonical skill).
+
+The book, extracted text, and original artwork are **not** bundled. References summarise design guidance and point to figures by number and PDF page. Practice checks are labeled separately from the book’s examples.
+
+### Who it is for
+Analysts, PMs, founders, and anyone who briefs decision-makers with charts or slides — especially people already using Claude, Claude Code, Codex, Cursor / Grok Build, Gemini CLI, Copilot, or ChatGPT skills. It is a **presentation and evidence discipline**, not a charting engine: the agent can follow the workflow without drawing tools; actual renders depend on the app and the data you provide.
+
+### What you should bring
+Your chart, table, deck, or findings (and the question the audience must answer). If evidence is missing, the skill should draft a **conditional** plan and mark placeholders — it must not invent numbers, quotes, or source details.
+
+### How people use it
+1. **Native skill** — install the `data-storytelling` folder into an Agent Skills directory, then `/data-storytelling` or “use the data-storytelling skill.”
+2. **Paste** — drop the [quick prompt](portable/QUICK-PROMPT.md) into any chat.
+3. **Attach** — send the [full guide](portable/FULL-GUIDE.md) and ask the model to follow it.
+4. **Upload** — use the [ZIP](portable/data-storytelling.zip) where the product supports skill upload.
+
+### The six steps (short)
+1. **Understand the context** — who can act, what they should know or do, Big Idea and stakes.
+2. **Choose a visual** — match the question (bars, lines, scatter, table, text…); avoid decorative 3D and dual axes by default.
+3. **Remove clutter** — keep meaning, units, baselines, uncertainty; drop chartjunk.
+4. **Focus attention** — mute first, then emphasise only what supports the claim.
+5. **Design for use** — action titles, readable labels, appendix for secondary detail.
+6. **Tell the story** — situation → tension → action; check horizontal and vertical logic.
+
+### Boundaries
+- Does not replace the source book or grant rights to its figures.
+- Does not guarantee a client’s native skill menu will import the ZIP (depends on product and account).
+- Does not invent findings when evidence is absent.
+- Personal / educational packaging of a published method — check your own workplace rules before using it on confidential data.
+
+Author packaging and publication: **Abhilash Rathod** · [abhilashrathod.com](https://abhilashrathod.com). Method credit: Cole Nussbaumer Knaflic, *Storytelling with Data*.
+
+The [skill](skills/data-storytelling/SKILL.md) follows those six steps in full. Its [references](skills/data-storytelling/references/) explain the techniques and include practice checks for common chart and presentation tasks.
 
 ## Use in any AI chat
 
